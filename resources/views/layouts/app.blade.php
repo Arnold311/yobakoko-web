@@ -8,6 +8,8 @@
     <title>@yield('title', 'YOBAKOKO') — Patrimoine Culturel Ndab</title>
     <meta name="description" content="@yield('description', 'Explorez et preservez le patrimoine culturel Ndab du departement du Nde, Ouest Cameroun. Decouvrez les noms de gratitude, les lignees et les traditions Medumba.')">
 
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231B3A5C'/><text x='16' y='23' font-family='serif' font-size='22' font-weight='bold' fill='%23C8A951' text-anchor='middle'>Y</text></svg>">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <link rel="preconnect" href="https://fonts.bunny.net">
