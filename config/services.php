@@ -36,9 +36,9 @@ return [
     ],
 
     'pndab' => [
-        'url' => env('PNDAB_API_URL', 'https://yobakoko-production.up.railway.app'),
+        'url' => env('PNDAB_API_URL', 'https://yobakoko-api.onrender.com'),
         'key' => env('PNDAB_API_KEY', ''),
-        'timeout' => (int) env('PNDAB_TIMEOUT', 30),
+        'timeout' => (int) env('PNDAB_TIMEOUT', 90),
     ],
 
 ];

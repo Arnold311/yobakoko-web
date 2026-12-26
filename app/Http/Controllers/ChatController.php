@@ -17,7 +17,7 @@ class ChatController extends Controller
     /**
      * POST /api/chat
      *
-     * Proxy securise vers le backend PNDAB (Railway).
+     * Proxy securise vers le backend YOBAKOKO (Railway).
      * Persiste la conversation et les messages en BDD.
      */
     public function send(Request $request): JsonResponse
@@ -41,7 +41,7 @@ class ChatController extends Controller
             'created_at' => now(),
         ]);
 
-        // Appeler le backend PNDAB via proxy
+        // Appeler le backend YOBAKOKO via proxy
         $apiUrl = config('services.pndab.url');
         $apiKey = config('services.pndab.key');
         $timeout = config('services.pndab.timeout', 30);
@@ -61,14 +61,14 @@ class ChatController extends Controller
                 ]);
 
             if ($response->failed()) {
-                Log::error('PNDAB API error', [
+                Log::error('YOBAKOKO API error', [
                     'status' => $response->status(),
                     'body' => $response->body(),
                 ]);
 
                 return $this->errorResponse(
                     $conversation,
-                    'Le serveur PNDAB est temporairement indisponible.',
+                    'Le serveur YOBAKOKO est temporairement indisponible.',
                     $request
                 );
             }
@@ -126,11 +126,11 @@ class ChatController extends Controller
             return response()->json($result)
                 ->header('Cache-Control', 'no-store, no-cache, must-revalidate');
         } catch (ConnectionException $e) {
-            Log::error('PNDAB connection error', ['error' => $e->getMessage()]);
+            Log::error('YOBAKOKO connection error', ['error' => $e->getMessage()]);
 
             return $this->errorResponse(
                 $conversation,
-                'Impossible de joindre le serveur PNDAB. Verifiez votre connexion.',
+                'Impossible de joindre le serveur YOBAKOKO. Verifiez votre connexion.',
                 $request
             );
         }
